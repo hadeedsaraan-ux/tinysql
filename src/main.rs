@@ -24,8 +24,11 @@ enum Token
 fn tokenize(input:&str)-> Vec<Token>
 {
     let mut tokens: Vec<Token> = Vec:: new();
-    for ch in input.chars()
+    let chars: Vec<char>= input.chars().collect();
+    let mut i=0;
+    while i < chars.len()
     {
+        let ch=chars[i];
         match ch
         {
             '(' => tokens.push(Token::Lparen),
@@ -37,6 +40,7 @@ fn tokenize(input:&str)-> Vec<Token>
             ' ' => {},
              _ => {},
         }
+        i += 1;
     }
    tokens
 }
