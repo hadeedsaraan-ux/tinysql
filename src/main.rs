@@ -21,8 +21,27 @@ enum Token
     Num(i32),
     Str(String),
 }
+fn tokenize(input:&str)-> Vec<Token>
+{
+    let mut tokens: Vec<Token> = Vec:: new();
+    for ch in input.chars()
+    {
+        match ch
+        {
+            '(' => tokens.push(Token::Lparen),
+            ')' => tokens.push(Token::Rparen),
+            ',' => tokens.push(Token::Comma),
+            ';' => tokens.push(Token::Semicolon),
+            '*' => tokens.push(Token::Star),
+            '=' => tokens.push(Token::Eq),
+            ' ' => {},
+             _ => {},
+        }
+    }
+   tokens
+}
 fn main ()
 {
-    let tok=Token :: Select;
-    println!("The Token Name is {:?}", tok);
+    let toks=tokenize(" ( , * ; = )");
+    println!("The Token Name is {:?}", toks);
 }
