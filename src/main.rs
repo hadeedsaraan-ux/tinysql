@@ -1,7 +1,7 @@
 #[derive(Debug, PartialEq)]
 enum Token
 {
-    Creat,
+    Create,
     Table,
     Int,
     Text,
@@ -24,5 +24,5 @@ enum Token
 fn main ()
 {
     let tok=Token :: Select;
-    println!("The Token Name is{:?}", tok);
+    println!("The Token Name is {:?}", tok);
 }
