@@ -21,6 +21,24 @@ enum Token
     Num(i32),
     Str(String),
 }
+#[derive(Debug, PartialEq, Clone)]
+enum ColType
+{
+Int,
+Text,
+}
+#[derive(Debug, PartialEq, Clone)]
+struct Columndef
+{
+name: String,
+col_type:ColType,
+}
+#[derive(Debug, PartialEq, Clone)]
+enum Value
+{
+    Int(i32),
+    Text(String),
+}
 fn tokenize(input:&str)-> Vec<Token>
 {
     let mut tokens: Vec<Token> = Vec:: new();
@@ -99,7 +117,8 @@ fn tokenize(input:&str)-> Vec<Token>
 fn main ()
 {
     let toks=tokenize("INSERT INTO users VALUES (1, 'hello');");
-    println!("The Token Name is {:?}", toks);
+    let marks = Value::Int(67);
+    println!("{:?}", marks);
 }
 
 
