@@ -65,6 +65,22 @@ fn tokenize(input:&str)-> Vec<Token>
         tokens.push(tok);
         continue;
     }
+    if ch == '\''
+    {
+        i += 1;
+        let mut text = String:: new();
+        while i < chars.len() && chars[i] != '\''
+        {
+        text.push(chars[i]);
+        i +=1;
+        }
+        if i < chars.len() && chars[i] == '\''
+        {
+        i +=1;
+        }
+        tokens.push(Token::Str(text));
+        continue;
+    }
         match ch
         {
             '(' => tokens.push(Token::Lparen),
@@ -82,7 +98,7 @@ fn tokenize(input:&str)-> Vec<Token>
 }
 fn main ()
 {
-    let toks=tokenize("select * from users where age = 20;");
+    let toks=tokenize("INSERT INTO users VALUES (1, 'hello');");
     println!("The Token Name is {:?}", toks);
 }
 
