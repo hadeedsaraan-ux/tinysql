@@ -39,6 +39,19 @@ enum Value
     Int(i32),
     Text(String),
 }
+#[derive(Debug, PartialEq, Clone)]
+struct WhereClause
+{
+    col: String,
+    val: Value,
+}
+#[derive(Debug, PartialEq, Clone)]
+enum Statement
+{
+    CreateTable { name: String, columns: Vec<Columndef> },
+    Insert { table: String, values: Vec<Value> },
+    Select { table: String, where_clause: Option<WhereClause> },
+}
 fn tokenize(input:&str)-> Vec<Token>
 {
     let mut tokens: Vec<Token> = Vec:: new();
@@ -116,9 +129,13 @@ fn tokenize(input:&str)-> Vec<Token>
 }
 fn main ()
 {
-    let toks=tokenize("INSERT INTO users VALUES (1, 'hello');");
-    let marks = Value::Int(67);
-    println!("{:?}", marks);
+    let toks=tokenize("SELECT * FROM users;");
+    let msg =Statement::Select
+    {
+        table:String::from("users"),
+        where_clause: None,
+    };
+    println!("{:?}", msg);
 }
 
 
