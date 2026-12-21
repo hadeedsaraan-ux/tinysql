@@ -29,6 +29,18 @@ fn tokenize(input:&str)-> Vec<Token>
     while i < chars.len()
     {
         let ch=chars[i];
+        if ch.is_ascii_digit ()
+        {
+            let mut num_str= String::new();
+            while i < chars.len() && chars[i].is_ascii_digit()
+            {
+                num_str.push(chars[i]);
+                i+=1;
+            }
+            let n: i32= num_str.parse().unwrap();
+            tokens.push(Token::Num(n));
+            continue;
+        }
         match ch
         {
             '(' => tokens.push(Token::Lparen),
@@ -46,6 +58,10 @@ fn tokenize(input:&str)-> Vec<Token>
 }
 fn main ()
 {
-    let toks=tokenize(" ( , * ; = )");
+    let toks=tokenize(" ( 20, 132) ");
     println!("The Token Name is {:?}", toks);
 }
+
+
+
+
