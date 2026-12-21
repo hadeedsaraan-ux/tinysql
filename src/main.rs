@@ -41,6 +41,30 @@ fn tokenize(input:&str)-> Vec<Token>
             tokens.push(Token::Num(n));
             continue;
         }
+        if ch.is_ascii_alphabetic() || ch == '_'
+        {
+        let mut word= String:: new();
+        while i < chars.len() && (chars[i].is_ascii_alphanumeric() || chars[i] == '_')
+        {
+        word.push(chars[i]);
+        i += 1;}
+        let tok=match word.to_uppercase().as_str()
+        {
+        "CREATE" =>Token::Create,
+        "TABLE"  =>Token::Table,
+        "INT"    =>Token::Int,
+        "TEXT"   =>Token::Text,
+        "INSERT" =>Token::Insert,
+        "INTO"   =>Token::Into,
+        "VALUES" =>Token::Values,
+        "SELECT" =>Token::Select,
+        "FROM"   =>Token::From,
+        "WHERE"  =>Token::Where,
+        _ => Token::Ident(word),
+        };
+        tokens.push(tok);
+        continue;
+    }
         match ch
         {
             '(' => tokens.push(Token::Lparen),
@@ -58,7 +82,7 @@ fn tokenize(input:&str)-> Vec<Token>
 }
 fn main ()
 {
-    let toks=tokenize(" ( 20, 132) ");
+    let toks=tokenize("select * from users where age = 20;");
     println!("The Token Name is {:?}", toks);
 }
 
