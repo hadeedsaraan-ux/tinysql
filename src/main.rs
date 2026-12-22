@@ -127,15 +127,33 @@ fn tokenize(input:&str)-> Vec<Token>
     }
    tokens
 }
+fn parse(tokens: &[Token]) -> Result<Statement, String>
+{
+match tokens.get(0)
+{
+Some(Token::Select) => parse_select(tokens),
+_ => Err(String::from("Expected SELECT, INSERT, or CREATE")),
+}
+}
+fn parse_select(tokens: &[Token]) -> Result<Statement, String>
+{
+if tokens.get(1) != Some(&Token::Star)
+{ return Err(String::from("Expected '*'")); }
+if tokens.get(2) != Some(&Token::From)
+{ return Err(String::from("Expected FROM")); }
+let table = match tokens.get(3) 
+{
+Some(Token::Ident(s)) => s.clone(),
+_ => return Err(String::from("Expected table name"))
+};
+if tokens.get(4) != Some(&Token::Semicolon) || tokens.len() != 5
+{ return Err(String::from("Expected ';'")); }
+Ok(Statement::Select { table, where_clause: None })
+}
 fn main ()
 {
     let toks=tokenize("SELECT * FROM users;");
-    let msg =Statement::Select
-    {
-        table:String::from("users"),
-        where_clause: None,
-    };
-    println!("{:?}", msg);
+    println!("{:?}", parse(&toks));
 }
 
 
